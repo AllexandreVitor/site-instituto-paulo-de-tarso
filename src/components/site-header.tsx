@@ -5,8 +5,8 @@ const navigation = [
   { label: "Início", href: "/" },
   { label: "A escola", href: "/a-escola" },
   { label: "Ensino", href: "/ensino" },
-  { label: "Diferenciais", href: "/#diferenciais" },
-  { label: "Estrutura", href: "/#estrutura" },
+  { label: "Diferenciais", href: "/diferenciais" },
+  { label: "Estrutura", href: "/estrutura" },
   { label: "Contato", href: "/#contato" },
 ];
 

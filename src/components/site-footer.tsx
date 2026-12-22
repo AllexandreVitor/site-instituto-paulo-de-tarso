@@ -25,8 +25,8 @@ export function SiteFooter() {
   <Link href="/">Início</Link>
   <Link href="/a-escola">A escola</Link>
   <Link href="/ensino">Etapas de ensino</Link>
-  <Link href="/#diferenciais">Diferenciais</Link>
-  <Link href="/#estrutura">Estrutura</Link>
+  <Link href="/diferenciais">Diferenciais</Link>
+  <Link href="/estrutura">Estrutura</Link>
   <Link href="/#contato">Contato</Link>
 </div>
 

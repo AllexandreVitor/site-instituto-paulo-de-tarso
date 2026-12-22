@@ -208,6 +208,11 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <div className="back-link">
+            <Link href="/diferenciais">
+              Conheça todos os nossos diferenciais →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -232,6 +237,10 @@ export default function Home() {
               className="button button-gold"
             >
               Agende uma visita
+            </Link>
+
+            <Link href="/estrutura" className="button hero-secondary">
+              Conheça nossa estrutura
             </Link>
           </div>
         </div>
