@@ -1,26 +1,946 @@
 @import "tailwindcss";
 
+/* ========================================
+   1. IDENTIDADE VISUAL DO IPT
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wine: #4e0012;
+  --wine-dark: #35000c;
+  --wine-light: #700d27;
+
+  --gold: #e9bd4b;
+  --gold-light: #f5df9e;
+
+  --white: #ffffff;
+  --cream: #f8f6f2;
+
+  --text: #282124;
+  --muted: #756c6f;
+
+  --border: #eae3e1;
+
+  --radius: 18px;
+  --container: 1180px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ========================================
+   2. CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: var(--white);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(
+    var(--container),
+    calc(100% - 48px)
+  );
+
+  margin-inline: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+/* ========================================
+   3. BOTÕES
+======================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+  padding: 0 24px;
+
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: var(--wine);
+  color: var(--white);
+}
+
+.button-primary:hover {
+  background: var(--wine-light);
+}
+
+.button-gold {
+  background: var(--gold);
+  color: var(--wine-dark);
+}
+
+.button-gold:hover {
+  background: var(--gold-light);
+}
+
+/* ========================================
+   4. CABEÇALHO
+======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-copy strong {
+  color: var(--wine);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.brand-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.desktop-nav a {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+  color: var(--wine-light);
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* ========================================
+   5. BANNER PRINCIPAL
+======================================== */
+
+.hero {
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 255, 255, 0.08),
+      transparent 35%
+    ),
+    var(--wine);
+
+  color: var(--white);
+
+  overflow: hidden;
+}
+
+.hero-layout {
+  min-height: 590px;
+
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+
+  align-items: center;
+  gap: 60px;
+
+  padding-block: 65px;
+}
+
+.hero-copy {
+  max-width: 590px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.eyebrow-light {
+  color: var(--gold-light);
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero h1 {
+  margin: 22px 0;
+
+  color: var(--white);
+
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: 1.08;
+
+  letter-spacing: -2.5px;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.hero-description {
+  max-width: 510px;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 32px;
+}
+
+.hero-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--white);
+}
+
+.hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-slogan {
+  margin-top: 36px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Imagem do banner */
+
+.hero-media-frame {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1 / 1.03;
+
+  max-height: 500px;
+
+  overflow: hidden;
+
+  border: 6px solid rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+
+  background: var(--wine-dark);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.22);
+}
+
+.hero-photo {
+  object-fit: cover;
+}
+
+.hero-media-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 17px 20px;
+
+  border-radius: 10px;
+  background: rgba(53, 0, 12, 0.86);
+
+  color: var(--white);
+}
+
+.hero-media-caption strong {
+  font-size: 14px;
+}
+
+.hero-media-caption span {
+  color: var(--gold-light);
+  font-size: 11px;
+}
+
+/* ========================================
+   6. CABEÇALHOS DAS SEÇÕES
+======================================== */
+
+.section-heading {
+  max-width: 690px;
+  margin-bottom: 44px;
+}
+
+.section-heading h2 {
+  margin: 16px 0;
+
+  color: var(--wine);
+
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.section-heading-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ========================================
+   7. APRESENTAÇÃO DA ESCOLA
+======================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+
+  gap: 65px;
+}
+
+.about-text h2 {
+  margin: 17px 0;
+
+  color: var(--wine);
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -1.6px;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-card {
+  padding: 35px;
+
+  background: var(--cream);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--gold);
+}
+
+.about-card h3 {
+  color: var(--wine);
+  font-size: 20px;
+}
+
+.about-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about-highlight {
+  color: var(--wine);
+  font-weight: 700;
+}
+
+/* ========================================
+   8. ETAPAS DE ENSINO
+======================================== */
+
+.education-section {
+  background: var(--cream);
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.stage-card {
+  padding: 30px;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stage-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(53, 0, 12, 0.07);
+}
+
+.stage-number {
+  color: var(--gold);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.stage-card h3 {
+  margin: 20px 0 12px;
+
+  color: var(--wine);
+  font-size: 21px;
+}
+
+.stage-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.stage-link {
+  display: inline-block;
+  margin-top: 14px;
+
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ========================================
+   9. DIFERENCIAIS
+======================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  padding: 32px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: var(--white);
+}
+
+.feature-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 12px;
+
+  background: #f6e9ec;
+  color: var(--wine);
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.feature-card h3 {
+  margin: 23px 0 10px;
+
+  color: var(--wine);
+  font-size: 19px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   10. ESTRUTURA E VISITA
+======================================== */
+
+.structure-section {
+  padding: 85px 0;
+  background: var(--cream);
+}
+
+.structure-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  padding: 42px;
+
+  background: var(--wine);
+  border-radius: 20px;
+
+  color: var(--white);
+}
+
+.structure-panel h2 {
+  margin: 0 0 13px;
+  font-size: 30px;
+}
+
+.structure-panel p {
+  max-width: 610px;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   11. CONTATO
+======================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
+}
+
+.contact-information h2 {
+  margin: 15px 0;
+
+  color: var(--wine);
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.contact-information > p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.contact-item {
+  margin-top: 24px;
+}
+
+.contact-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--wine);
+}
+
+.contact-item p,
+.contact-item a {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.contact-panel {
+  padding: 35px;
+
+  background: var(--cream);
+  border-radius: var(--radius);
+}
+
+.contact-panel h3 {
+  margin-top: 0;
+  color: var(--wine);
+  font-size: 23px;
+}
+
+.contact-panel p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.contact-panel .button {
+  margin-top: 16px;
+}
+
+/* ========================================
+   12. RODAPÉ
+======================================== */
+
+.site-footer {
+  background: var(--wine-dark);
+  color: var(--white);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+  gap: 35px;
+
+  padding-top: 65px;
+  padding-bottom: 60px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.footer-brand img {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+}
+
+.footer-brand h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.footer-brand p {
+  color: var(--gold-light);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  margin: 5px 0 8px;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.footer-column a,
+.footer-column p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-column a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.footer-bottom p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+}
+
+/* ========================================
+   13. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1100px) {
+  .desktop-nav {
+    gap: 13px;
+  }
+
+  .desktop-nav a {
+    font-size: 12px;
+  }
+
+  .brand-copy strong {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 960px) {
+  .desktop-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+    position: relative;
+  }
+
+  .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    cursor: pointer;
+    list-style: none;
+
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .menu-icon i {
+    display: block;
+    width: 21px;
+    height: 2px;
+    background: var(--wine);
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: 42px;
+    right: 0;
+
+    width: min(290px, calc(100vw - 48px));
+
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    padding: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--white);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .mobile-menu-panel a:not(.button) {
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 30px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .header-inner {
+    min-height: 76px;
+  }
+
+  .brand-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .brand-copy strong {
+    font-size: 13px;
+  }
+
+  .brand-copy small {
+    font-size: 9px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+
+    padding-top: 60px;
+    padding-bottom: 55px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.8px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-media-frame {
+    aspect-ratio: 1.12 / 1;
+    max-height: none;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-card {
+    padding: 27px;
+  }
+
+  .stage-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-card,
+  .feature-card {
+    padding: 27px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .structure-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+  }
+
+  .structure-panel h2 {
+    font-size: 25px;
+  }
+
+  .contact-information h2 {
+    font-size: 33px;
+  }
+
+  .contact-panel {
+    padding: 27px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 22px;
+    padding-top: 45px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-copy strong {
+    max-width: 165px;
+    font-size: 12px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

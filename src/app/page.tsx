@@ -1,69 +1,342 @@
 import Image from "next/image";
+import Link from "next/link";
+
+const whatsappUrl =
+  "https://wa.me/5581973149091?text=Olá! Gostaria de conhecer o Instituto Paulo de Tarso.";
+
+const stages = [
+  {
+    number: "01",
+    title: "Educação Infantil",
+    description:
+      "Descobertas, experiências e primeiras aprendizagens em uma etapa essencial do desenvolvimento.",
+  },
+  {
+    number: "02",
+    title: "Ensino Fundamental — Anos Iniciais",
+    description:
+      "Construção e fortalecimento dos conhecimentos, da leitura, da escrita e do raciocínio.",
+  },
+  {
+    number: "03",
+    title: "Ensino Fundamental — Anos Finais",
+    description:
+      "Ampliação dos conhecimentos, desenvolvimento da autonomia e preparação para novos desafios.",
+  },
+];
+
+const differentials = [
+  {
+    symbol: "01",
+    title: "Robótica educacional",
+    description:
+      "Tecnologia, criatividade e resolução de desafios por meio de experiências práticas.",
+  },
+  {
+    symbol: "02",
+    title: "Rádio escolar",
+    description:
+      "Um espaço para comunicação, expressão e participação dos estudantes.",
+  },
+  {
+    symbol: "03",
+    title: "Quadra coberta",
+    description:
+      "Um ambiente para atividades físicas, convivência e experiências esportivas.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main>
+      {/* BANNER PRINCIPAL */}
+
+      <section className="hero" id="inicio">
+        <div className="container hero-layout">
+          <div className="hero-copy">
+            <p className="eyebrow eyebrow-light">
+              <span className="eyebrow-dot" />
+              Educação em Camaragibe
+            </p>
+
+            <h1>
+              Aprender, crescer e construir um futuro com{" "}
+              <em>propósito.</em>
+            </h1>
+
+            <p className="hero-description">
+              Uma proposta educacional construtivista,
+              orientada por princípios cristãos e dedicada
+              à formação de cada estudante.
+            </p>
+
+            <div className="hero-actions">
+              <Link href="#ensino" className="button button-gold">
+                Conheça nossas etapas
+              </Link>
+
+              <Link
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="button hero-secondary"
+              >
+                Fale conosco
+              </Link>
+            </div>
+
+            <p className="hero-slogan">
+              Educando na Orientação do Senhor!
+            </p>
+          </div>
+
+          <div className="hero-media-frame">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/hero-sala-de-aula.webp"
+              alt="Imagem ilustrativa de uma professora acompanhando uma atividade de aprendizagem em grupo."
+              fill
+              priority
+              sizes="(max-width: 700px) 100vw, 48vw"
+              className="hero-photo"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <div className="hero-media-caption">
+              <strong>Aprender também é construir.</strong>
+              <span>Instituto Paulo de Tarso · Camaragibe</span>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* APRESENTAÇÃO DA ESCOLA */}
+
+      <section className="section" id="a-escola">
+        <div className="container about-grid">
+          <div className="about-text">
+            <span className="eyebrow">
+              Nossa identidade
+            </span>
+
+            <h2>
+              Educação que valoriza o conhecimento e a formação humana.
+            </h2>
+
+            <p>
+              O Instituto Paulo de Tarso tem como referência
+              uma proposta construtivista, fundamentada também
+              em princípios cristãos.
+            </p>
+
+            <p>
+              Acreditamos na importância da aprendizagem,
+              da participação e dos valores que acompanham
+              o estudante dentro e fora da escola.
+            </p>
+          </div>
+
+          <div className="about-card">
+            <h3>Mais do que ensinar, formar.</h3>
+
+            <p>
+              Nossa identidade reúne educação, conhecimento
+              e princípios cristãos, tendo como inspiração
+              nosso compromisso:
+            </p>
+
+            <p className="about-highlight">
+              “Educando na Orientação do Senhor!”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ETAPAS DE ENSINO */}
+
+      <section className="section education-section" id="ensino">
+        <div className="container">
+          <div className="section-heading section-heading-center">
+            <span className="eyebrow">
+              Nossa educação
+            </span>
+
+            <h2>
+              Uma jornada de aprendizagem em cada etapa.
+            </h2>
+
+            <p>
+              Conheça as etapas de ensino oferecidas
+              pelo Instituto Paulo de Tarso.
+            </p>
+          </div>
+
+          <div className="stage-grid">
+            {stages.map((stage) => (
+              <article className="stage-card" key={stage.number}>
+                <span className="stage-number">
+                  {stage.number}
+                </span>
+
+                <h3>{stage.title}</h3>
+
+                <p>{stage.description}</p>
+
+                <Link href="#contato" className="stage-link">
+                  Fale conosco →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DIFERENCIAIS */}
+
+      <section className="section" id="diferenciais">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow">
+              Nossos diferenciais
+            </span>
+
+            <h2>
+              Experiências que ampliam as possibilidades de aprender.
+            </h2>
+
+            <p>
+              Além das etapas de ensino, o IPT conta com
+              iniciativas e espaços que enriquecem a
+              experiência escolar.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            {differentials.map((item) => (
+              <article className="feature-card" key={item.symbol}>
+                <span className="feature-symbol">
+                  {item.symbol}
+                </span>
+
+                <h3>{item.title}</h3>
+
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ESTRUTURA E VISITA */}
+
+      <section className="structure-section" id="estrutura">
+        <div className="container">
+          <div className="structure-panel">
+            <div>
+              <h2>
+                Venha conhecer o Instituto Paulo de Tarso.
+              </h2>
+
+              <p>
+                Quer conhecer nossa proposta educacional e
+                saber mais sobre nossa estrutura? Entre em
+                contato e agende uma visita.
+              </p>
+            </div>
+
+            <Link
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="button button-gold"
+            >
+              Agende uma visita
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTATO */}
+
+      <section className="section" id="contato">
+        <div className="container contact-grid">
+          <div className="contact-information">
+            <span className="eyebrow">
+              Entre em contato
+            </span>
+
+            <h2>
+              Será um prazer receber sua família.
+            </h2>
+
+            <p>
+              Estamos à disposição para conversar,
+              esclarecer dúvidas e apresentar nossa escola.
+            </p>
+
+            <div className="contact-item">
+              <strong>Telefone e WhatsApp</strong>
+
+              <a href="tel:+5581973149091">
+                (81) 97314-9091
+              </a>
+            </div>
+
+            <div className="contact-item">
+              <strong>Endereço</strong>
+
+              <p>
+                Rua Arlinda Lopes dos Santos, 217
+                <br />
+                Tabatinga, Camaragibe - PE
+              </p>
+            </div>
+
+            <div className="contact-item">
+              <strong>Instagram</strong>
+
+              <a
+                href="https://www.instagram.com/iptcamaragibe/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                @iptcamaragibe
+              </a>
+            </div>
+          </div>
+
+          <div className="contact-panel">
+            <h3>Conheça nossa escola!</h3>
+
+            <p>
+              Entre em contato pelo WhatsApp para obter
+              informações sobre matrículas, etapas de ensino
+              e agendamento de visitas.
+            </p>
+
+            <Link
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="button button-primary"
+            >
+              Conversar pelo WhatsApp
+            </Link>
+
+            <p>
+              Você também pode consultar nossa localização
+              e planejar sua visita.
+            </p>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Arlinda+Lopes+dos+Santos%2C+217%2C+Tabatinga%2C+Camaragibe%2C+PE"
+              target="_blank"
+              rel="noreferrer"
+              className="stage-link"
+            >
+              Ver localização no Google Maps →
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
