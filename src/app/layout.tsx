@@ -65,15 +65,19 @@ type RootLayoutProps = Readonly<{
   children: ReactNode;
 }>;
 
-export default function RootLayout({
-  children,
-}: RootLayoutProps) {
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR">
       <body>
+        <a href="#conteudo-principal" className="skip-link">
+          Pular para o conteúdo principal
+        </a>
+
         <SiteHeader />
 
-        {children}
+        <div id="conteudo-principal" tabIndex={-1}>
+          {children}
+        </div>
 
         <SiteFooter />
       </body>

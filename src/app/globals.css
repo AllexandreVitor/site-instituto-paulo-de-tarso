@@ -11,6 +11,7 @@
 
   --gold: #e9bd4b;
   --gold-light: #f5df9e;
+  --gold-text: #7A5600;
 
   --white: #ffffff;
   --cream: #f8f6f2;
@@ -507,7 +508,7 @@ summary:focus-visible {
 }
 
 .stage-number {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 34px;
   font-weight: 800;
 }
@@ -1196,7 +1197,7 @@ summary:focus-visible {
 }
 
 .experience-card > span {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 32px;
   font-weight: 800;
 }
@@ -1351,7 +1352,7 @@ summary:focus-visible {
 }
 
 .differential-card-top > span {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 36px;
   font-weight: 800;
 }
@@ -1410,7 +1411,7 @@ summary:focus-visible {
 .structure-feature-number {
   align-self: start;
 
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 36px;
   font-weight: 800;
 }
@@ -1986,4 +1987,104 @@ summary:focus-visible {
   font-size: 13px;
   font-style: normal;
   line-height: 1.8;
+}
+
+/* ========================================
+   21. ACESSIBILIDADE GLOBAL
+======================================== */
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+
+  top: 12px;
+  left: 12px;
+
+  padding: 14px 20px;
+
+  transform: translateY(-160%);
+
+  border-radius: 8px;
+
+  background: var(--wine);
+  color: var(--white);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   22. PÁGINA 404
+======================================== */
+
+.not-found-page {
+  min-height: 600px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 90px 0;
+
+  background: var(--cream);
+}
+
+.not-found-content {
+  max-width: 760px;
+
+  text-align: center;
+}
+
+.not-found-code {
+  display: block;
+
+  margin: 20px 0 5px;
+
+  color: var(--wine);
+  font-size: clamp(90px, 16vw, 150px);
+  font-weight: 900;
+
+  line-height: 1;
+  letter-spacing: -8px;
+}
+
+.not-found-content h1 {
+  margin: 20px 0;
+
+  color: var(--wine);
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.2;
+}
+
+.not-found-content > p {
+  max-width: 570px;
+  margin: 0 auto;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 25px;
+
+  margin-top: 35px;
 }
