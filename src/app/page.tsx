@@ -52,6 +52,17 @@ export default function Home() {
       {/* BANNER PRINCIPAL */}
 
       <section className="hero" id="inicio">
+        <Image
+          src="/images/hero-sala-de-aula.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hero-background"
+        />
+
+        <div className="hero-overlay" aria-hidden="true" />
+
         <div className="container hero-layout">
           <div className="hero-copy">
             <p className="eyebrow eyebrow-light">
@@ -60,14 +71,18 @@ export default function Home() {
             </p>
 
             <h1>
-              Aprender, crescer e construir um futuro com{" "}
-              <em>propósito.</em>
+              Aprender com
+              <em> propósito.</em>
+              <br />
+              Crescer com valores.
+              <br />
+              Construir o futuro.
             </h1>
 
             <p className="hero-description">
-              Uma proposta educacional construtivista,
-              orientada por princípios cristãos e dedicada
-              à formação de cada estudante.
+              Uma proposta educacional <strong>construtivista</strong>,
+              orientada por <strong>princípios cristãos</strong> e dedicada à
+              formação de cada estudante.
             </p>
 
             <div className="hero-actions">
@@ -81,29 +96,17 @@ export default function Home() {
                 rel="noreferrer"
                 className="button hero-secondary"
               >
-                Fale conosco
+                Agende uma visita
               </Link>
             </div>
 
-            <p className="hero-slogan">
-              Educando na Orientação do Senhor!
-            </p>
-          </div>
-
-          <div className="hero-media-frame">
-            <Image
-              src="/images/hero-sala-de-aula.webp"
-              alt="Imagem ilustrativa de uma professora acompanhando uma atividade de aprendizagem em grupo."
-              fill
-              priority
-              sizes="(max-width: 700px) 100vw, 48vw"
-              className="hero-photo"
-            />
-
-            <div className="hero-media-caption">
-              <strong>Aprender também é construir.</strong>
-              <span>Instituto Paulo de Tarso · Camaragibe</span>
+            <div className="hero-highlights">
+              <span>Proposta construtivista</span>
+              <span>Princípios cristãos</span>
+              <span>Robótica e rádio escolar</span>
             </div>
+
+            <p className="hero-slogan">Educando na Orientação do Senhor!</p>
           </div>
         </div>
       </section>
@@ -113,24 +116,18 @@ export default function Home() {
       <section className="section" id="a-escola">
         <div className="container about-grid">
           <div className="about-text">
-            <span className="eyebrow">
-              Nossa identidade
-            </span>
+            <span className="eyebrow">Nossa identidade</span>
 
-            <h2>
-              Educação que valoriza o conhecimento e a formação humana.
-            </h2>
+            <h2>Educação que valoriza o conhecimento e a formação humana.</h2>
 
             <p>
-              O Instituto Paulo de Tarso tem como referência
-              uma proposta construtivista, fundamentada também
-              em princípios cristãos.
+              O Instituto Paulo de Tarso tem como referência uma proposta
+              construtivista, fundamentada também em princípios cristãos.
             </p>
 
             <p>
-              Acreditamos na importância da aprendizagem,
-              da participação e dos valores que acompanham
-              o estudante dentro e fora da escola.
+              Acreditamos na importância da aprendizagem, da participação e dos
+              valores que acompanham o estudante dentro e fora da escola.
             </p>
           </div>
 
@@ -138,9 +135,8 @@ export default function Home() {
             <h3>Mais do que ensinar, formar.</h3>
 
             <p>
-              Nossa identidade reúne educação, conhecimento
-              e princípios cristãos, tendo como inspiração
-              nosso compromisso:
+              Nossa identidade reúne educação, conhecimento e princípios
+              cristãos, tendo como inspiração nosso compromisso:
             </p>
 
             <p className="about-highlight">
@@ -155,26 +151,20 @@ export default function Home() {
       <section className="section education-section" id="ensino">
         <div className="container">
           <div className="section-heading section-heading-center">
-            <span className="eyebrow">
-              Nossa educação
-            </span>
+            <span className="eyebrow">Nossa educação</span>
 
-            <h2>
-              Uma jornada de aprendizagem em cada etapa.
-            </h2>
+            <h2>Uma jornada de aprendizagem em cada etapa.</h2>
 
             <p>
-              Conheça as etapas de ensino oferecidas
-              pelo Instituto Paulo de Tarso.
+              Conheça as etapas de ensino oferecidas pelo Instituto Paulo de
+              Tarso.
             </p>
           </div>
 
           <div className="stage-grid">
             {stages.map((stage) => (
               <article className="stage-card" key={stage.number}>
-                <span className="stage-number">
-                  {stage.number}
-                </span>
+                <span className="stage-number">{stage.number}</span>
 
                 <h3>{stage.title}</h3>
 
@@ -194,27 +184,20 @@ export default function Home() {
       <section className="section" id="diferenciais">
         <div className="container">
           <div className="section-heading">
-            <span className="eyebrow">
-              Nossos diferenciais
-            </span>
+            <span className="eyebrow">Nossos diferenciais</span>
 
-            <h2>
-              Experiências que ampliam as possibilidades de aprender.
-            </h2>
+            <h2>Experiências que ampliam as possibilidades de aprender.</h2>
 
             <p>
-              Além das etapas de ensino, o IPT conta com
-              iniciativas e espaços que enriquecem a
-              experiência escolar.
+              Além das etapas de ensino, o IPT conta com iniciativas e espaços
+              que enriquecem a experiência escolar.
             </p>
           </div>
 
           <div className="feature-grid">
             {differentials.map((item) => (
               <article className="feature-card" key={item.symbol}>
-                <span className="feature-symbol">
-                  {item.symbol}
-                </span>
+                <span className="feature-symbol">{item.symbol}</span>
 
                 <h3>{item.title}</h3>
 
@@ -231,14 +214,11 @@ export default function Home() {
         <div className="container">
           <div className="structure-panel">
             <div>
-              <h2>
-                Venha conhecer o Instituto Paulo de Tarso.
-              </h2>
+              <h2>Venha conhecer o Instituto Paulo de Tarso.</h2>
 
               <p>
-                Quer conhecer nossa proposta educacional e
-                saber mais sobre nossa estrutura? Entre em
-                contato e agende uma visita.
+                Quer conhecer nossa proposta educacional e saber mais sobre
+                nossa estrutura? Entre em contato e agende uma visita.
               </p>
             </div>
 
@@ -259,25 +239,19 @@ export default function Home() {
       <section className="section" id="contato">
         <div className="container contact-grid">
           <div className="contact-information">
-            <span className="eyebrow">
-              Entre em contato
-            </span>
+            <span className="eyebrow">Entre em contato</span>
 
-            <h2>
-              Será um prazer receber sua família.
-            </h2>
+            <h2>Será um prazer receber sua família.</h2>
 
             <p>
-              Estamos à disposição para conversar,
-              esclarecer dúvidas e apresentar nossa escola.
+              Estamos à disposição para conversar, esclarecer dúvidas e
+              apresentar nossa escola.
             </p>
 
             <div className="contact-item">
               <strong>Telefone e WhatsApp</strong>
 
-              <a href="tel:+5581973149091">
-                (81) 97314-9091
-              </a>
+              <a href="tel:+5581973149091">(81) 97314-9091</a>
             </div>
 
             <div className="contact-item">
@@ -307,9 +281,8 @@ export default function Home() {
             <h3>Conheça nossa escola!</h3>
 
             <p>
-              Entre em contato pelo WhatsApp para obter
-              informações sobre matrículas, etapas de ensino
-              e agendamento de visitas.
+              Entre em contato pelo WhatsApp para obter informações sobre
+              matrículas, etapas de ensino e agendamento de visitas.
             </p>
 
             <Link
@@ -322,8 +295,8 @@ export default function Home() {
             </Link>
 
             <p>
-              Você também pode consultar nossa localização
-              e planejar sua visita.
+              Você também pode consultar nossa localização e planejar sua
+              visita.
             </p>
 
             <a
