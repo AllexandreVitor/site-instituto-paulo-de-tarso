@@ -1973,3 +1973,17 @@ summary:focus-visible {
     width: 100%;
   }
 }
+
+/* ========================================
+   20. AJUSTES DE ACESSIBILIDADE E RODAPÉ
+======================================== */
+
+.footer-address {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.8;
+}
