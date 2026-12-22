@@ -11,25 +11,30 @@ const navigation = [
   { label: "Contato", href: "/contato" },
 ];
 
+const whatsappMessage =
+  "Olá! Gostaria de conhecer o Instituto Paulo de Tarso.";
+
 const whatsappUrl =
-  "https://wa.me/5581973149091?text=Olá! Gostaria de conhecer o Instituto Paulo de Tarso.";
+  `https://wa.me/5581973149091?text=${encodeURIComponent(whatsappMessage)}`;
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
+
+        {/* IDENTIDADE DA ESCOLA */}
+
         <Link
-          href="#inicio"
+          href="/"
           className="brand"
           aria-label="Instituto Paulo de Tarso - Página inicial"
         >
           <Image
             src="/logos/logo-ipt-vinho.webp"
-            alt="Logotipo do Instituto Paulo de Tarso"
+            alt=""
             width={68}
             height={68}
             className="brand-logo"
-            priority
           />
 
           <span className="brand-copy">
@@ -38,7 +43,12 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="desktop-nav" aria-label="Menu principal">
+        {/* MENU DESKTOP */}
+
+        <nav
+          className="desktop-nav"
+          aria-label="Navegação principal"
+        >
           {navigation.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
@@ -46,18 +56,23 @@ export function SiteHeader() {
           ))}
         </nav>
 
+        {/* BOTÃO DE CONTATO */}
+
         <Link
           href={whatsappUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="button button-primary header-cta"
         >
           Fale conosco
         </Link>
 
+        {/* MENU MOBILE */}
+
         <details className="mobile-menu">
-          <summary>
+          <summary aria-label="Abrir ou fechar menu principal">
             <span>Menu</span>
+
             <span className="menu-icon" aria-hidden="true">
               <i />
               <i />
@@ -65,7 +80,10 @@ export function SiteHeader() {
             </span>
           </summary>
 
-          <nav className="mobile-menu-panel" aria-label="Menu mobile">
+          <nav
+            className="mobile-menu-panel"
+            aria-label="Navegação mobile"
+          >
             {navigation.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
@@ -75,13 +93,14 @@ export function SiteHeader() {
             <Link
               href={whatsappUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="button button-primary"
             >
               Fale conosco
             </Link>
           </nav>
         </details>
+
       </div>
     </header>
   );

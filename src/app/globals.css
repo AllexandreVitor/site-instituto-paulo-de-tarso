@@ -11,6 +11,7 @@
 
   --gold: #e9bd4b;
   --gold-light: #f5df9e;
+  --gold-text: #7A5600;
 
   --white: #ffffff;
   --cream: #f8f6f2;
@@ -507,7 +508,7 @@ summary:focus-visible {
 }
 
 .stage-number {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 34px;
   font-weight: 800;
 }
@@ -1196,7 +1197,7 @@ summary:focus-visible {
 }
 
 .experience-card > span {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 32px;
   font-weight: 800;
 }
@@ -1351,7 +1352,7 @@ summary:focus-visible {
 }
 
 .differential-card-top > span {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 36px;
   font-weight: 800;
 }
@@ -1410,7 +1411,7 @@ summary:focus-visible {
 .structure-feature-number {
   align-self: start;
 
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 36px;
   font-weight: 800;
 }
@@ -1971,5 +1972,267 @@ summary:focus-visible {
 
   .contact-directions {
     width: 100%;
+  }
+}
+
+/* ========================================
+   20. AJUSTES DE ACESSIBILIDADE E RODAPÉ
+======================================== */
+
+.footer-address {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.8;
+}
+
+/* ========================================
+   21. ACESSIBILIDADE GLOBAL
+======================================== */
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+
+  top: 12px;
+  left: 12px;
+
+  padding: 14px 20px;
+
+  transform: translateY(-160%);
+
+  border-radius: 8px;
+
+  background: var(--wine);
+  color: var(--white);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   22. PÁGINA 404
+======================================== */
+
+.not-found-page {
+  min-height: 600px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 90px 0;
+
+  background: var(--cream);
+}
+
+.not-found-content {
+  max-width: 760px;
+
+  text-align: center;
+}
+
+.not-found-code {
+  display: block;
+
+  margin: 20px 0 5px;
+
+  color: var(--wine);
+  font-size: clamp(90px, 16vw, 150px);
+  font-weight: 900;
+
+  line-height: 1;
+  letter-spacing: -8px;
+}
+
+.not-found-content h1 {
+  margin: 20px 0;
+
+  color: var(--wine);
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.2;
+}
+
+.not-found-content > p {
+  max-width: 570px;
+  margin: 0 auto;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 25px;
+
+  margin-top: 35px;
+}
+
+/* ========================================
+   23. PROTEÇÃO CONTRA OVERFLOW
+======================================== */
+
+/* Permite que os elementos internos dos grids diminuam */
+
+.about-grid > *,
+.stage-grid > *,
+.feature-grid > *,
+.contact-page-grid > *,
+.enrollment-layout > *,
+.content-layout > *,
+.experience-grid > *,
+.differential-grid > *,
+.structure-feature > *,
+.footer-main > * {
+  min-width: 0;
+}
+
+/* Impede que mídias ultrapassem seus contêineres */
+
+img,
+iframe,
+video {
+  max-width: 100%;
+}
+/* ========================================
+   24. CABEÇALHO COMPACTO EM TELAS PEQUENAS
+======================================== */
+
+@media (max-width: 380px) {
+
+  /* Cabeçalho ocupa somente a largura disponível */
+
+  .header-inner {
+    width: calc(100% - 28px);
+    min-width: 0;
+
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+  }
+
+  /* Marca da escola */
+
+  .brand {
+    flex: 0 0 auto;
+
+    width: auto;
+    min-width: 0;
+
+    gap: 0;
+  }
+
+  /* Mantém somente o símbolo do IPT */
+
+  .brand-logo {
+    display: block;
+
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    object-fit: contain;
+  }
+
+  /* Oculta nome e slogan */
+
+  .brand-copy {
+    display: none !important;
+  }
+
+  /* Menu sempre alinhado à direita */
+
+  .mobile-menu {
+    display: block;
+
+    position: relative;
+
+    flex: 0 0 auto;
+    margin-left: auto;
+
+    min-width: 0;
+  }
+
+  .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Ícone do menu */
+
+  .menu-icon {
+    flex-shrink: 0;
+  }
+
+  .menu-icon i {
+    width: 20px;
+    height: 2px;
+  }
+
+  /* Painel do menu */
+
+  .mobile-menu-panel {
+    position: absolute;
+
+    top: 42px;
+    right: 0;
+    left: auto;
+
+    width: min(280px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+
+    max-height: calc(100dvh - 90px);
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border-radius: 12px;
+  }
+
+  /* Botão dentro do menu */
+
+  .mobile-menu-panel .button {
+    width: 100%;
+
+    white-space: normal;
+    text-align: center;
   }
 }

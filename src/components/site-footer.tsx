@@ -1,14 +1,35 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+
+const whatsappMessage =
+  "Olá! Gostaria de conhecer o Instituto Paulo de Tarso.";
+
+const whatsappUrl =
+  `https://wa.me/5581973149091?text=${encodeURIComponent(whatsappMessage)}`;
+
+const instagramUrl =
+  "https://www.instagram.com/iptcamaragibe/";
+
+const address =
+  "Rua Arlinda Lopes dos Santos, 217, Tabatinga, Camaragibe, PE";
+
+const mapsUrl =
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `Instituto Paulo de Tarso, ${address}`
+  )}`;
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+
       <div className="container footer-main">
+
+        {/* IDENTIDADE INSTITUCIONAL */}
+
         <div className="footer-brand">
           <Image
             src="/logos/logo-ipt-branco.webp"
-            alt="Instituto Paulo de Tarso"
+            alt=""
             width={100}
             height={100}
           />
@@ -19,17 +40,24 @@ export function SiteFooter() {
           </div>
         </div>
 
-<div className="footer-column">
-  <h3>Navegação</h3>
+        {/* NAVEGAÇÃO */}
 
-  <Link href="/">Início</Link>
-  <Link href="/a-escola">A escola</Link>
-  <Link href="/ensino">Ensino</Link>
-  <Link href="/diferenciais">Diferenciais</Link>
-  <Link href="/estrutura">Estrutura</Link>
-  <Link href="/matriculas">Matrículas</Link>
-  <Link href="/contato">Contato</Link>
-</div>
+        <nav
+          className="footer-column"
+          aria-label="Navegação do rodapé"
+        >
+          <h3>Navegação</h3>
+
+          <Link href="/">Início</Link>
+          <Link href="/a-escola">A escola</Link>
+          <Link href="/ensino">Ensino</Link>
+          <Link href="/diferenciais">Diferenciais</Link>
+          <Link href="/estrutura">Estrutura</Link>
+          <Link href="/matriculas">Matrículas</Link>
+          <Link href="/contato">Contato</Link>
+        </nav>
+
+        {/* CONTATO */}
 
         <div className="footer-column">
           <h3>Contato</h3>
@@ -39,40 +67,45 @@ export function SiteFooter() {
           </a>
 
           <a
-            href="https://wa.me/5581973149091"
+            href={whatsappUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             WhatsApp
           </a>
 
           <a
-            href="https://www.instagram.com/iptcamaragibe/"
+            href={instagramUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Instagram
           </a>
         </div>
 
+        {/* LOCALIZAÇÃO */}
+
         <div className="footer-column">
           <h3>Localização</h3>
 
-          <p>
+          <address className="footer-address">
             Rua Arlinda Lopes dos Santos, 217
             <br />
             Tabatinga, Camaragibe - PE
-          </p>
+          </address>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Rua+Arlinda+Lopes+dos+Santos%2C+217%2C+Tabatinga%2C+Camaragibe%2C+PE"
+            href={mapsUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Ver localização
           </a>
         </div>
+
       </div>
+
+      {/* DIREITOS AUTORAIS */}
 
       <div className="footer-bottom">
         <div className="container">
@@ -82,6 +115,7 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
+
     </footer>
   );
 }
