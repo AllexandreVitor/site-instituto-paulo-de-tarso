@@ -306,6 +306,10 @@ export default function Home() {
               Conversar pelo WhatsApp
             </Link>
 
+            <Link href="/matriculas" className="button button-gold">
+              Solicitar informações sobre matrícula
+            </Link>
+
             <p>
               Você também pode consultar nossa localização e planejar sua
               visita.

@@ -7,7 +7,8 @@ const navigation = [
   { label: "Ensino", href: "/ensino" },
   { label: "Diferenciais", href: "/diferenciais" },
   { label: "Estrutura", href: "/estrutura" },
-  { label: "Contato", href: "/#contato" },
+  { label: "Matrículas", href: "/matriculas" },
+  { label: "Contato", href: "/contato" },
 ];
 
 const whatsappUrl =

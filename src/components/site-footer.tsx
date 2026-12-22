@@ -24,10 +24,11 @@ export function SiteFooter() {
 
   <Link href="/">Início</Link>
   <Link href="/a-escola">A escola</Link>
-  <Link href="/ensino">Etapas de ensino</Link>
+  <Link href="/ensino">Ensino</Link>
   <Link href="/diferenciais">Diferenciais</Link>
   <Link href="/estrutura">Estrutura</Link>
-  <Link href="/#contato">Contato</Link>
+  <Link href="/matriculas">Matrículas</Link>
+  <Link href="/contato">Contato</Link>
 </div>
 
         <div className="footer-column">
