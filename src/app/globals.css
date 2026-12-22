@@ -2115,3 +2115,124 @@ iframe,
 video {
   max-width: 100%;
 }
+/* ========================================
+   24. CABEÇALHO COMPACTO EM TELAS PEQUENAS
+======================================== */
+
+@media (max-width: 380px) {
+
+  /* Cabeçalho ocupa somente a largura disponível */
+
+  .header-inner {
+    width: calc(100% - 28px);
+    min-width: 0;
+
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+  }
+
+  /* Marca da escola */
+
+  .brand {
+    flex: 0 0 auto;
+
+    width: auto;
+    min-width: 0;
+
+    gap: 0;
+  }
+
+  /* Mantém somente o símbolo do IPT */
+
+  .brand-logo {
+    display: block;
+
+    width: 42px;
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    object-fit: contain;
+  }
+
+  /* Oculta nome e slogan */
+
+  .brand-copy {
+    display: none !important;
+  }
+
+  /* Menu sempre alinhado à direita */
+
+  .mobile-menu {
+    display: block;
+
+    position: relative;
+
+    flex: 0 0 auto;
+    margin-left: auto;
+
+    min-width: 0;
+  }
+
+  .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Ícone do menu */
+
+  .menu-icon {
+    flex-shrink: 0;
+  }
+
+  .menu-icon i {
+    width: 20px;
+    height: 2px;
+  }
+
+  /* Painel do menu */
+
+  .mobile-menu-panel {
+    position: absolute;
+
+    top: 42px;
+    right: 0;
+    left: auto;
+
+    width: min(280px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+
+    max-height: calc(100dvh - 90px);
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border-radius: 12px;
+  }
+
+  /* Botão dentro do menu */
+
+  .mobile-menu-panel .button {
+    width: 100%;
+
+    white-space: normal;
+    text-align: center;
+  }
+}
