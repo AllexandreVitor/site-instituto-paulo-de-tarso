@@ -35,7 +35,6 @@ export function SiteHeader() {
             width={68}
             height={68}
             className="brand-logo"
-            priority
           />
 
           <span className="brand-copy">
