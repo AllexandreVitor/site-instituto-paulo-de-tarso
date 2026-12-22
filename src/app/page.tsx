@@ -59,8 +59,9 @@ export default function Home() {
           src="/images/hero-sala-de-aula.webp"
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
+          fetchPriority="high"
           className="hero-background"
         />
 
