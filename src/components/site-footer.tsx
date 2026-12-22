@@ -19,19 +19,22 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="footer-column">
-          <h3>Navegação</h3>
-          <Link href="#inicio">Início</Link>
-          <Link href="#a-escola">A escola</Link>
-          <Link href="#ensino">Etapas de ensino</Link>
-          <Link href="#diferenciais">Diferenciais</Link>
-        </div>
+<div className="footer-column">
+  <h3>Navegação</h3>
+
+  <Link href="/">Início</Link>
+  <Link href="/a-escola">A escola</Link>
+  <Link href="/ensino">Etapas de ensino</Link>
+  <Link href="/#diferenciais">Diferenciais</Link>
+  <Link href="/#estrutura">Estrutura</Link>
+  <Link href="/#contato">Contato</Link>
+</div>
 
         <div className="footer-column">
           <h3>Contato</h3>
 
           <a href="tel:+5581973149091">
-            (81) 97310-9091
+            (81) 97314-9091
           </a>
 
           <a

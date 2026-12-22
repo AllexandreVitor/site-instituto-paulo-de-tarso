@@ -10,18 +10,21 @@ const stages = [
     title: "Educação Infantil",
     description:
       "Descobertas, experiências e primeiras aprendizagens em uma etapa essencial do desenvolvimento.",
+    href: "/ensino/educacao-infantil",
   },
   {
     number: "02",
     title: "Ensino Fundamental — Anos Iniciais",
     description:
       "Construção e fortalecimento dos conhecimentos, da leitura, da escrita e do raciocínio.",
+    href: "/ensino/ensino-fundamental-anos-iniciais",
   },
   {
     number: "03",
     title: "Ensino Fundamental — Anos Finais",
     description:
       "Ampliação dos conhecimentos, desenvolvimento da autonomia e preparação para novos desafios.",
+    href: "/ensino/ensino-fundamental-anos-finais",
   },
 ];
 
@@ -170,8 +173,8 @@ export default function Home() {
 
                 <p>{stage.description}</p>
 
-                <Link href="#contato" className="stage-link">
-                  Fale conosco →
+                <Link href={stage.href} className="stage-link">
+                  Conheça essa etapa →
                 </Link>
               </article>
             ))}

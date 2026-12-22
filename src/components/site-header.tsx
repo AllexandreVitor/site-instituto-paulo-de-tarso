@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 const navigation = [
-  { label: "Início", href: "#inicio" },
-  { label: "A escola", href: "#a-escola" },
-  { label: "Ensino", href: "#ensino" },
-  { label: "Diferenciais", href: "#diferenciais" },
-  { label: "Estrutura", href: "#estrutura" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/" },
+  { label: "A escola", href: "/a-escola" },
+  { label: "Ensino", href: "/ensino" },
+  { label: "Diferenciais", href: "/#diferenciais" },
+  { label: "Estrutura", href: "/#estrutura" },
+  { label: "Contato", href: "/#contato" },
 ];
 
 const whatsappUrl =
