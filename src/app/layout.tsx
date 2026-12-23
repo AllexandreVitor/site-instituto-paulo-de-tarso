@@ -7,23 +7,42 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { siteConfig, siteUrl } from "@/lib/site";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "Instituto Paulo de Tarso",
+  alternateName: "IPT",
+  url: "https://www.institutopaulodetarso.com.br",
+  logo: "https://www.institutopaulodetarso.com.br/logos/logo-ipt-vinho.webp",
+  description:
+    "Educação Infantil e Ensino Fundamental em Tabatinga, Camaragibe-PE. Proposta construtivista fundamentada em princípios cristãos.",
+  telephone: "+5581973149091",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Rua Arlinda Lopes dos Santos, 217",
+    addressLocality: "Camaragibe",
+    addressRegion: "PE",
+    addressCountry: "BR",
+  },
+  sameAs: [
+    "https://www.instagram.com/iptcamaragibe/",
+  ],
+};
+
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
 
   title: {
-    default: "Instituto Paulo de Tarso | Camaragibe - PE",
+    default: "Instituto Paulo de Tarso | Escola em Camaragibe - PE",
     template: "%s | Instituto Paulo de Tarso",
   },
 
-  description: siteConfig.description,
+  description:
+    "Educação Infantil e Ensino Fundamental em Tabatinga, Camaragibe-PE. Proposta construtivista fundamentada em princípios cristãos.",
 
   applicationName: siteConfig.name,
 
-  authors: [
-    {
-      name: siteConfig.name,
-    },
-  ],
+  authors: [{ name: siteConfig.name }],
 
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -32,32 +51,43 @@ export const metadata: Metadata = {
 
   keywords: [
     "Instituto Paulo de Tarso",
+    "IPT Camaragibe",
     "Escola em Camaragibe",
     "Escola em Tabatinga",
-    "Educação Infantil",
-    "Ensino Fundamental",
+    "Escola particular em Camaragibe",
+    "Educação Infantil em Camaragibe",
+    "Ensino Fundamental em Camaragibe",
     "Educação construtivista",
     "Educação com princípios cristãos",
-    "Escola particular em Camaragibe",
   ],
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: "Instituto Paulo de Tarso | Escola em Camaragibe - PE",
+    description:
+      "Conheça o Instituto Paulo de Tarso. Educação Infantil e Ensino Fundamental com proposta construtivista e princípios cristãos.",
+    url: "https://www.institutopaulodetarso.com.br",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: "Instituto Paulo de Tarso | Escola em Camaragibe - PE",
+    description:
+      "Educação Infantil e Ensino Fundamental em Camaragibe-PE, com proposta construtivista e princípios cristãos.",
   },
 };
 
@@ -69,6 +99,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <a href="#conteudo-principal" className="skip-link">
           Pular para o conteúdo principal
         </a>
