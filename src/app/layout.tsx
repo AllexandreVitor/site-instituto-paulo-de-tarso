@@ -14,19 +14,19 @@ const structuredData = {
   alternateName: "IPT",
   url: "https://www.institutopaulodetarso.com.br",
   logo: "https://www.institutopaulodetarso.com.br/logos/logo-ipt-vinho.webp",
+  image: "https://www.institutopaulodetarso.com.br/images/hero-sala-de-aula.webp",
   description:
     "Educação Infantil e Ensino Fundamental em Tabatinga, Camaragibe-PE. Proposta construtivista fundamentada em princípios cristãos.",
   telephone: "+5581973149091",
   address: {
     "@type": "PostalAddress",
+    postalCode: "54756-080",
     streetAddress: "Rua Arlinda Lopes dos Santos, 217",
     addressLocality: "Camaragibe",
     addressRegion: "PE",
     addressCountry: "BR",
   },
-  sameAs: [
-    "https://www.instagram.com/iptcamaragibe/",
-  ],
+  sameAs: ["https://www.instagram.com/iptcamaragibe/"],
 };
 
 export const metadata: Metadata = {
